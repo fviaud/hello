@@ -1,0 +1,15 @@
+apiVersion: webapp.lab.com/v1alpha1
+kind: Website
+metadata:
+  labels:
+    app.kubernetes.io/name: kubebuilder
+    app.kubernetes.io/managed-by: kustomize
+  name: frontend
+spec:
+  # image: registry-diodlab.itn.intraorange/caas-public/sylva-elements/container-images/tilt-images/hello:0.0.1
+  image: gcr.io/google-samples/hello-app:1.0
+  replicas: 2
+  targetPort: 8080
+  ingressClassName: nginx
+  # host: hello.vdr5.otc.k8s.tech.orange
+  host: hello.local

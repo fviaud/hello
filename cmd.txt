@@ -1,0 +1,14 @@
+cd /home/coder/gitlab.tech.orange/hello/frontend
+
+# 1. Rebuild de l'image
+docker build -t registry-diodlab.itn.intraorange/caas-public/sylva-elements/container-images/tilt-images/hello:0.0.1 -f dockerfile .
+
+# 2. Push vers le registry
+docker push registry-diodlab.itn.intraorange/caas-public/sylva-elements/container-images/tilt-images/hello:0.0.1
+
+# 3. Redémarrer le déploiement pour forcer le pull de la nouvelle image
+kubectl rollout restart deploy/frontend-hello -n websites
+
+# 4. Suivre le rollout
+kubectl rollout status deploy/frontend-hello -n websites --timeout=120s
+
