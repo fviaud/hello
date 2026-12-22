@@ -12,3 +12,7 @@ kubectl rollout restart deploy/frontend-hello -n websites
 # 4. Suivre le rollout
 kubectl rollout status deploy/frontend-hello -n websites --timeout=120s
 
+flux bootstrap github --owner=fviaud --repository=hello --branch=main --path=./clusters/dev --personal
+
+flux create source git podhello --url=https://github.com/fviaud/hello --branch=main --interval=1m --export > ./clusters/dev/podhello-source.yaml
+flux create kustomization podhello --target-namespace=default --source=podhello --path="./k8s/frontend" --prune=true --wait=true --interval=10m --export > ./clusters/dev/podhello-kustomization.yaml
