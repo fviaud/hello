@@ -1,0 +1,29 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  interval: 1h                     # fréquence de rafraîchissement de l'index du dépôt
+  url: https://stefanprodan.github.io/podinfo
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  interval: 10m                    # fréquence de réconciliation de la release
+  targetNamespace: default         # namespace où le chart est installé
+  chart:
+    spec:
+      chart: podinfo
+      version: "6.x"               # plage semver : suit automatiquement les 6.x
+      sourceRef:
+        kind: HelmRepository
+        name: podinfo
+  values:                          # équivalent de "helm install -f values.yaml"
+    replicaCount: 2
+    ui:
+      message: "Hello depuis Flux + Helm"
